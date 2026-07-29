@@ -29,12 +29,13 @@ variable "location" {
 variable "resource_group_name" {
   description = "Resource group for Terraform state"
   type        = string
-  default     = "rg-cst8918-lab12-tfstate"
+  default     = "duan0029-githubactions-rg"
 }
 
 variable "storage_account_name" {
   description = "Globally unique storage account name"
   type        = string
+  default     = "duan0029githubactionssa"
 }
 
 resource "azurerm_resource_group" "tfstate" {
@@ -50,10 +51,6 @@ resource "azurerm_storage_account" "tfstate" {
   account_replication_type = "LRS"
 
   min_tls_version = "TLS1_2"
-
-  blob_properties {
-    versioning_enabled = true
-  }
 }
 
 resource "azurerm_storage_container" "tfstate" {
@@ -72,4 +69,10 @@ output "storage_account_name" {
 
 output "container_name" {
   value = azurerm_storage_container.tfstate.name
+}
+
+output "arm_access_key" {
+  value       = azurerm_storage_account.tfstate.primary_access_key
+  sensitive   = true
+  description = "Primary access key for the Terraform backend storage account"
 }
