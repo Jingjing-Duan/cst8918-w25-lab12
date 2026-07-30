@@ -1,0 +1,9 @@
+{
+  "name": "branch-main",
+  "issuer": "https://token.actions.githubusercontent.com",
+  "subject": "repo:Jingjing-Duan/cst8918-w25-lab12:ref:refs/heads/main",
+  "description": "CST8918 Lab12 - GitHub Actions main branch",
+  "audiences": [
+    "api://AzureADTokenExchange"
+  ]
+}
