@@ -1,7 +1,7 @@
 {
   "name": "production-deploy",
   "issuer": "https://token.actions.githubusercontent.com",
-  "subject": "repo:Jingjing-Duan/cst8918-w25-lab12:environment:production",
+  "subject": "repo:Jingjing-Duan@180347529/cst8918-w25-lab12@1310418742:environment:production",
   "description": "CST8918 Lab12 - GitHub Actions",
   "audiences": [
     "api://AzureADTokenExchange"
