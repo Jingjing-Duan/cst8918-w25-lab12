@@ -1,4 +1,4 @@
-# CST8918 Lab 12 – Terraform CI/CD on Azure with GitHub Actions
+# CST8918 Lab 12: Terraform CI/CD on Azure with GitHub Actions
 
 This repository contains the team implementation for **Lab 12: Terraform CI/CD on Azure with GitHub Actions**. The lab demonstrates how Terraform infrastructure can be validated, planned, deployed, and monitored automatically through GitHub Actions.
 
@@ -126,6 +126,18 @@ The following screenshot shows the pull request with the successful workflow che
 The following screenshot shows the expanded Terraform Plan output generated for the pull request.
 
 ![Expanded Terraform Plan output](screenshots/pr-tf-plan.png)
+
+### Drift Detection Test
+
+To test the drift-detection workflow, a manual change was made in the Azure Portal. The following tag was added to the resource group `amch0001-a12-rg`:
+
+```text
+Drift = Yes
+```
+
+The drift-detection workflow identified a manual change to the Azure resource group and automatically created a GitHub issue containing the Terraform Plan output.
+
+![Terraform drift issue created automatically](screenshots/drift-issue.png)
 
 ## References
 
